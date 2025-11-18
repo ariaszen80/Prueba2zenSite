@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZenSite Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* {box-sizing:border-box;margin:0;padding:0;font-family:'Roboto',sans-serif;}
+body {background:#000;color:#fff;}
+button, .button-primary {padding:15px 30px;background:#FFD700;color:#000;border:none;border-radius:5px;font-size:1em;cursor:pointer;transition:0.3s;}
+button:hover, .button-primary:hover {background:#FFC700;}
+.page {display:none;opacity:0;transition:opacity 0.5s;}
+.active-page {display:block;opacity:1;}
+h1, h2, p {text-align:center;}
+h1 {color:#FFD700;margin:30px 0;font-size:3em;}
+h2 {color:#FFD700;margin-bottom:15px;}
+p {margin-bottom:10px;}
+a.instagram-btn {display:inline-block;padding:10px 20px;background:#FFD700;color:#000;border-radius:5px;text-decoration:none;margin-top:30px;}
+a.instagram-btn:hover {background:#FFC700;}
+
+/* Planes 3D */
+.plans {display:flex;flex-wrap:wrap;justify-content:center;margin:50px 20px;gap:20px;perspective:1000px;}
+.plan {background:#111;border-radius:10px;padding:30px;width:300px;text-align:center;box-shadow:0 8px 25px rgba(255,215,0,0.3);transition:transform 0.6s, box-shadow 0.6s;}
+.plan:hover {transform:rotateY(15deg) rotateX(5deg) translateY(-10px) scale(1.05);box-shadow:0 15px 40px rgba(255,215,0,0.6);}
+.price {font-size:1.5em;margin:20px 0;color:#FFD700;}
+
+/* Reseñas */
+.reviews {background:#111;color:#FFD700;padding:50px 20px;overflow:hidden;}
+.review-item {min-width:300px;flex-shrink:0;background:rgba(255,215,0,0.1);padding:20px;border-radius:10px;text-align:center;margin:0 auto;opacity:0;transition:opacity 1s;}
+.review-item.active {opacity:1;}
+.review-form input, .review-form textarea {width:80%;padding:10px;margin:5px 0;border-radius:5px;border:1px solid #FFD700;background:#000;color:#fff;}
+.review-form button {padding:10px 20px;background:#FFD700;color:#000;border:none;border-radius:5px;margin-top:10px;cursor:pointer;}
+.review-form button:hover {background:#FFC700;}
+
+/* Detalle plan */
+.plan-detail {background:#111;border-radius:10px;padding:30px;width:80%;margin:20px auto;text-align:left;box-shadow:0 8px 25px rgba(255,215,0,0.3);}
+.plan-detail p {color:#fff;margin-bottom:10px;}
+input, textarea {color:#fff;}
+</style>
+</head>
+<body>
+
+<!-- Página 1: Landing -->
+<section id="page1" class="page active-page">
+<h1>ZenSite Pro</h1>
+<p>WebSite profesionales en 24 horas</p>
+<button class="button-primary" onclick="showPage(2)">Next</button>
+<br><br>
+<a href="https://www.instagram.com/zensitepro?igsh=OHcxZndiZjVzdGhi" target="_blank" class="instagram-btn">Contacto directo en Instagram</a>
+<footer style="margin-top:50px;">&copy; 2024 ZenSite Pro. Todos los derechos reservados.</footer>
+</section>
+
+<!-- Página 2: Planes + Reseñas -->
+<section id="page2" class="page">
+<h1>Nuestros Planes</h1>
+<button class="button-primary" onclick="showPage(1)">Volver</button>
+
+<div class="plans">
+<div class="plan" onclick="selectPlan('ZenSite Basic')">
+<h2>ZenSite Basic</h2>
+<p>Landing Page simple + contacto</p>
+<p class="price">$60 - $120</p>
+</div>
+<div class="plan" onclick="selectPlan('ZenSite Profesional')">
+<h2>ZenSite Profesional</h2>
+<p>2 a 3 páginas + diseño personalizado</p>
+<p class="price">$140 - $190</p>
+</div>
+<div class="plan" onclick="selectPlan('ZenSite Premium')">
+<h2>ZenSite Premium</h2>
+<p>Website completa + animaciones + SEO básico</p>
+<p class="price">$210 - $280</p>
+</div>
+</div>
+
+<div class="reviews">
+<h2>Reseñas de Nuestros Clientes</h2>
+<div id="reviewCarousel">
+<div class="review-item active">"Excelente servicio, mi web quedó increíble!" - María Tereza</div>
+<div class="review-item">"Muy rápido y profesional, recomiendo ZenSite Pro." - Osvaldo Quintana</div>
+<div class="review-item">"Mi negocio creció gracias a mi nuevo sitio web." - Yessika Hernández</div>
+<div class="review-item">"Calidad y eficiencia, superó mis expectativas." - Daimarian Arias</div>
+<div class="review-item">"El mejor equipo de diseño web que he contratado." - Carmen Sheyla</div>
+<div class="review-item">"Me ayudaron a lanzar mi web en tiempo récord!" - Juan López</div>
+<div class="review-item">"Profesionales y atentos a todos los detalles." - Ana Martínez</div>
+<div class="review-item">"Mi sitio web ahora se ve increíble en todos los dispositivos." - Carlos Fernández</div>
+<div class="review-item">"Servicio rápido y de gran calidad." - Laura Gómez</div>
+<div class="review-item">"Altamente recomendado para negocios que quieren crecer online." - Pedro Ramírez</div>
+</div>
+
+<div class="review-form">
+<h3>Escribe tu reseña:</h3>
+<input type="text" id="reviewName" placeholder="Tu nombre">
+<textarea id="reviewTextInput" placeholder="Tu reseña" rows="3"></textarea><br>
+<button onclick="addReview()">Enviar</button>
+</div>
+</div>
+</section>
+
+<!-- Página 3: Detalle del Plan -->
+<section id="page3" class="page">
+<h1>Detalle del Plan Seleccionado</h1>
+<button class="button-primary" onclick="showPage(2)">Volver</button>
+<div id="planDetailContainer"></div>
+<div style="text-align:center;margin-top:20px;">
+<button class="button-primary" onclick="showPage(4)">Ready</button>
+</div>
+</section>
+
+<!-- Página 4: Contacto + Resumen Plan + Pago -->
+<section id="page4" class="page">
+<h1>Formulario de Contacto y Pago</h1>
+<button class="button-primary" onclick="showPage(3)">Volver</button>
+
+<div style="max-width:500px;margin:20px auto;background:#111;padding:30px;border-radius:10px;box-shadow:0 8px 25px rgba(255,215,0,0.3);">
+
+<!-- Resumen del Plan -->
+<div id="planSummary" style="background:#222;padding:20px;border-radius:10px;margin-bottom:20px;">
+<h2 style="color:#FFD700;text-align:center;">Tu Plan: <span id="selectedPlanPage4"></span></h2>
+<p id="planDescription" style="color:#fff;text-align:center;"></p>
+<p id="planPrice" style="color:#FFD700;text-align:center;font-weight:bold;"></p>
+</div>
+
+<!-- Formulario de Contacto y Pago -->
+<form id="contactForm">
+<label>Nombre Completo:</label>
+<input type="text" id="name" placeholder="Tu nombre" required>
+<label>Email:</label>
+<input type="email" id="email" placeholder="Tu email" required>
+<label>Teléfono:</label>
+<input type="tel" id="phone" placeholder="Tu teléfono" required>
+<label>Mensaje adicional:</label>
+<textarea id="message" placeholder="Escribe aquí algo si quieres" rows="3"></textarea>
+
+<hr style="border:1px solid #FFD700;margin:20px 0;">
+
+<h3 style="color:#FFD700;">Datos de Pago</h3>
+<label>Número de Tarjeta:</label>
+<input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" required>
+<label>Fecha Expiración:</label>
+<input type="text" id="expiry" placeholder="MM/AA" required>
+<label>CCV:</label>
+<input type="text" id="ccv" placeholder="123" required>
+
+<button type="submit" style="width:100%;margin-top:20px;">Enviar Información y Pago</button>
+</form>
+</div>
+</section>
+
+<footer style="text-align:center;margin-top:50px;">&copy; 2024 ZenSite Pro. Todos los derechos reservados.</footer>
+
+<script>
+// Variables
+let selectedPlan = '';
+const planPrices = {
+  'ZenSite Basic': '$60 - $120',
+  'ZenSite Profesional': '$140 - $190',
+  'ZenSite Premium': '$210 - $280'
+};
+
+// Manejo de páginas
+function showPage(num){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active-page'));
+  document.getElementById('page'+num).classList.add('active-page');
+
+  // Actualizar plan y resumen visual en Página 4
+  if(num===4 && selectedPlan){
+    document.getElementById('selectedPlanPage4').textContent = selectedPlan;
+    let desc='', price='';
+    if(selectedPlan==='ZenSite Basic'){
+      desc='Landing Page simple + formulario de contacto, diseño moderno y responsive, entrega 24h';
+      price='$60 - $120';
+    } else if(selectedPlan==='ZenSite Profesional'){
+      desc='2 a 3 páginas, diseño personalizado, SEO básico, entrega 48-72h';
+      price='$140 - $190';
+    } else if(selectedPlan==='ZenSite Premium'){
+      desc='Website completa con animaciones, SEO básico, hasta 5 páginas, entrega 72h';
+      price='$210 - $280';
+    }
+    document.getElementById('planDescription').textContent = desc;
+    document.getElementById('planPrice').textContent = price;
+  }
+}
+
+// Carrusel reseñas automático
+const reviews = document.querySelectorAll('.review-item');
+let rIndex=0;
+setInterval(()=>{
+reviews.forEach(r=>r.classList.remove('active'));
+rIndex=(rIndex+1)%reviews.length;
+reviews[rIndex].classList.add('active');
+},4000);
+
+// Añadir reseña
+function addReview(){
+const name=document.getElementById('reviewName').value.trim();
+const text=document.getElementById('reviewTextInput').value.trim();
+if(name && text){
+const newReview=document.createElement('div');
+newReview.classList.add('review-item','active');
+newReview.textContent=`"${text}" - ${name}`;
+document.getElementById('reviewCarousel').appendChild(newReview);
+document.getElementById('reviewName').value='';
+document.getElementById('reviewTextInput').value='';
+setTimeout(()=>{newReview.classList.remove('active')},50);
+}
+}
+
+// Selección de plan → Página 3
+function selectPlan(planName){
+selectedPlan = planName;
+const container=document.getElementById('planDetailContainer');
+let content='';
+if(planName==='ZenSite Basic'){
+content=`<div class="plan-detail"><h2>ZenSite Basic</h2><p>Landing Page simple + formulario de contacto</p><p>Diseño moderno y responsive</p><p>Entrega en 24 horas</p><p>Precio: ${planPrices[planName]}</p></div>`;
+}
+if(planName==='ZenSite Profesional'){
+content=`<div class="plan-detail"><h2>ZenSite Profesional</h2><p>2 a 3 páginas</p><p>Diseño personalizado</p><p>Optimización básica de SEO</p><p>Entrega en 48-72 horas</p><p>Precio: ${planPrices[planName]}</p></div>`;
+}
+if(planName==='ZenSite Premium'){
+content=`<div class="plan-detail"><h2>ZenSite Premium</h2><p>Website completa con animaciones</p><p>SEO básico incluido</p><p>Hasta 5 páginas</p><p>Entrega en 72 horas</p><p>Precio: ${planPrices[planName]}</p></div>`;
+}
+container.innerHTML = content;
+showPage(3);
+}
+
+// Enviar formulario Página 4
+document.getElementById('contactForm').addEventListener('submit', function(e){
+e.preventDefault();
+alert(`Gracias ${document.getElementById('name').value}! Hemos recibido tu información y tu pago del plan ${selectedPlan}. Más adelante conectarás Stripe para procesarlo.`);
+this.reset();
+});
+</script>
+</body>
+</html>
